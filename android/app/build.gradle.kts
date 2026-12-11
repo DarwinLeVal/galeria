@@ -16,6 +16,8 @@ android {
         targetSdk = 34
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
+        // só processadores de celulares atuais (64 bits): o APK fica bem menor
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     // Chave fixa: todos os APKs saem com a mesma assinatura e atualizam um ao outro.
