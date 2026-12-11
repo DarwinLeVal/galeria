@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F12">
+<title>Faixas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" hidden>
+  <header id="top">
+    <div class="title">
+      <h1>Faixas</h1>
+      <span id="month"></span>
+    </div>
+    <div class="actions">
+      <span id="ai-pill" hidden></span>
+      <button id="btn-settings" class="icon" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+  <button id="update-banner" hidden></button>
+  <nav id="chips" aria-label="Faixas"></nav>
+  <div id="album-card" hidden></div>
+  <main id="scroller">
+    <div id="timeline"></div>
+    <div id="sentinel"></div>
+    <p id="empty-all" hidden>Nenhuma foto por aqui ainda.</p>
+  </main>
+  <div id="selbar" hidden>
+    <button id="sel-cancel" class="icon" aria-label="Cancelar seleção">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span id="sel-count"></span>
+    <button id="sel-remove" class="pill ghost" hidden>Tirar da faixa</button>
+    <button id="sel-add" class="pill">Adicionar à faixa</button>
+  </div>
+</div>
+
+<section id="gate" hidden>
+  <div class="gate-logo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2>Suas fotos em faixas</h2>
+  <p>Pessoas, prints de conversa, promoções e seus próprios álbuns, lado a lado na linha do tempo. Tudo fica no seu celular.</p>
+  <button id="gate-allow" class="pill big">Permitir acesso às fotos</button>
+  <button id="gate-settings" class="pill ghost big" hidden>Abrir configurações do app</button>
+  <p id="gate-hint" class="small" hidden>O Android não mostrou o pedido de novo. Libere "Fotos" nas configurações do app e volte.</p>
+</section>
+
+<div id="viewer" hidden>
+  <div id="vstage"><img id="vimg" alt=""></div>
+  <div class="vtop">
+    <button id="v-back" class="icon" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="vinfo"><b id="v-date"></b><span id="v-lane"></span></div>
+    <button id="v-share" class="icon" aria-label="Compartilhar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg>
+    </button>
+    <button id="v-open" class="icon" aria-label="Abrir com outro app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </button>
+  </div>
+  <div class="vbottom">
+    <button id="v-remove" class="pill ghost" hidden>Tirar da faixa</button>
+    <button id="v-add" class="pill">Adicionar à faixa</button>
+  </div>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-back"></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # Chave que assina o APK, guardada em Settings → Secrets → Actions (fora do código, que é público)
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Chave de assinatura
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::Falta o segredo SIGNING_KEY (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+          echo "$SIGNING_KEY" | base64 -d > android/app/faixas.keystore
+
+      - name: Compilar
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../Faixas-0.1.${{ github.run_number }}.apk
+
+      - name: Novidades (mensagem do último commit)
+        run: git log -1 --pretty=%B | grep -viE '^(Co-Authored-By|Claude-Session):' > NOTAS.md
+
+      - name: Publicar em Releases (o app confere e baixa as atualizações daqui)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Faixas 0.1.${{ github.run_number }}
+          body_path: NOTAS.md
+          files: Faixas-*.apk

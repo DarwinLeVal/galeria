@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo do Faixas: uma faixa larga (em foco) e dois trilhos com bolinhas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFF2A65A" android:pathData="M36,34h18a4,4 0,0 1,4 4v32a4,4 0,0 1,-4 4h-18a4,4 0,0 1,-4 -4v-32a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#FF6AA5F7" android:pathData="M64,34h2a2,2 0,0 1,2 2v36a2,2 0,0 1,-2 2h-2a2,2 0,0 1,-2 -2v-36a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#FF6AA5F7" android:pathData="M65,44m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path android:fillColor="#FF3CC6B0" android:pathData="M73,40h2a2,2 0,0 1,2 2v28a2,2 0,0 1,-2 2h-2a2,2 0,0 1,-2 -2v-28a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#FF3CC6B0" android:pathData="M74,60m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>
