@@ -44,7 +44,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 #album-card .k { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--c); }
 #album-card .n { font-size: 18px; font-weight: 600; }
 #album-card .s { font-size: 12px; color: #B8BBC2; }
-#album-card .btns { display: flex; gap: 8px; margin-top: 8px; }
+#album-card .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 #album-card .btns button { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #3A3D46; font-size: 13px; }
 
 #scroller { flex: 1; min-height: 0; overflow-y: auto; position: relative; padding-bottom: 40px; }
@@ -55,6 +55,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 #timeline.in-right { transform: translateX(40px); opacity: 0; transition: none; }
 #sentinel { height: 1px; }
 #empty-all { text-align: center; color: var(--muted); padding: 60px 20px; }
+
+#branches { display: flex; gap: 6px; padding: 0 16px 12px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; margin-top: -4px; }
+#branches::-webkit-scrollbar { display: none; }
+.bchip { flex-shrink: 0; height: 38px; padding: 0 13px; border-radius: 19px; border: 1px solid #2E3139; font-size: 13px; white-space: nowrap; color: #C9CCD2; }
+.bchip.on { border-color: var(--c); color: var(--c); background: rgba(255,255,255,.05); font-weight: 600; }
+.chip small { margin-left: 2px; }
 
 /* ---------- linhas do tempo ---------- */
 .row { display: grid; grid-template-columns: var(--cols); column-gap: 6px; padding: 0 12px; margin-bottom: 14px; }
@@ -78,6 +84,15 @@ body.selecting .th:not(.sel) img { opacity: .75; }
 .rail.end i { top: 6px; }
 .rail.start i { bottom: auto; height: 21px; }
 .rail.end.start i { display: none; }
+/* ramos: o trilho sai da faixa em foco com uma curva (no começo, embaixo) e volta para ela (no fim, em cima) */
+.rail.branch.end i { top: 7px; }
+.rail.branch.end::before { content: ""; position: absolute; left: -7px; top: -7px; width: 16px; height: 15px; box-sizing: border-box; border-top: 2px solid var(--lc); border-right: 2px solid var(--lc); border-top-right-radius: 12px; opacity: .7; }
+.rail.branch.start i { bottom: auto; height: 12px; }
+.rail.branch.start::after { content: ""; position: absolute; left: -7px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-bottom: 2px solid var(--lc); border-right: 2px solid var(--lc); border-bottom-right-radius: 12px; opacity: .7; }
+.rail.branch.end.start i { display: none; }
+.rail.branch.end.start::before { height: 12px; }
+.rail { cursor: pointer; }
+.th .tag { position: absolute; right: 5px; top: 5px; width: 9px; height: 9px; border-radius: 5px; background: var(--lc); box-shadow: 0 0 0 2px rgba(0,0,0,.45); }
 .rail b { position: relative; min-width: 16px; height: 16px; border-radius: 8px; background: var(--lc); color: var(--bg); font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 2px; }
 
 /* ---------- seleção ---------- */
@@ -120,7 +135,12 @@ body.selecting .th:not(.sel) img { opacity: .75; }
 .sheet-body .opt span { flex: 1; }
 .sheet-body .opt small { color: var(--muted); }
 .sheet-body .opt input[type=checkbox] { width: 22px; height: 22px; accent-color: #F2A65A; }
-.sheet-body input[type=text] { height: 48px; border-radius: 14px; border: 1px solid #33363E; background: #101115; color: var(--text); padding: 0 14px; font: inherit; font-size: 15px; width: 100%; }
+.swrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 40px; height: 40px; border-radius: 20px; background: var(--c); }
+.sw.on { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--c); }
+.dl { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
+.sheet-body .opt .br { color: var(--c); width: 10px; font-size: 15px; }
+.sheet-body input[type=text], .sheet-body input[type=date] { height: 48px; border-radius: 14px; border: 1px solid #33363E; background: #101115; color: var(--text); padding: 0 14px; font: inherit; font-size: 15px; width: 100%; }
 .sheet-body .row2 { display: flex; gap: 10px; }
 .sheet-body .row2 > * { flex: 1; }
 .bar { height: 6px; border-radius: 3px; background: #2A2D34; overflow: hidden; }
